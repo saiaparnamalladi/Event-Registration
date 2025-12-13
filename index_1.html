@@ -874,8 +874,8 @@
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <script>
-        const supabaseUrl = "https://bsopngzltrprercqcshy.supabase.co";
-const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzb3BuZ3psdHJwcmVyY3Fjc2h5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYxMzM2MTAsImV4cCI6MjA3MTcwOTYxMH0.mgx7L0fDnUnJAmSoH_5_iN5O1imNhGhb7ssIo1xfpRU";
+        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;;
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
     </script>
 
@@ -1368,7 +1368,7 @@ const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
                     <h4>Contact Info</h4>
                     <ul>
                         <li>📧 info@techctopia2026.com</li>
-                        <li>📞 +1 (555) 123-4567</li>
+                        <li>📞 +1 123-4567</li>
                         <li>🕒 Mon-Fri: 9AM-6PM PST</li>
                         <li>💬 24/7 Chat Support</li>
                     </ul>
@@ -1382,14 +1382,12 @@ const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
     </footer>
 
     <script>
-        // Mobile Navigation Toggle
         const mobileToggle = document.getElementById('mobileToggle');
         const navMenu = document.getElementById('navMenu');
 
         mobileToggle.addEventListener('click', function() {
             navMenu.classList.toggle('active');
             
-            // Animate hamburger menu
             const spans = mobileToggle.querySelectorAll('span');
             if (navMenu.classList.contains('active')) {
                 spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
@@ -1402,7 +1400,6 @@ const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
             }
         });
 
-        // Close mobile menu when clicking on links
         document.querySelectorAll('.nav-menu a').forEach(link => {
             link.addEventListener('click', () => {
                 navMenu.classList.remove('active');
@@ -1413,7 +1410,6 @@ const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
             });
         });
 
-        // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -1431,8 +1427,7 @@ const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
                 }
             });
         });
-
-        // Navbar scroll effect
+        
         window.addEventListener('scroll', function() {
             const navbar = document.querySelector('.navbar');
             if (window.scrollY > 100) {
@@ -1444,23 +1439,19 @@ const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
             }
         });
 
-        // Registration form handling
 document.getElementById('registrationForm').addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    // Get form data
     const formData = new FormData(this);
     const firstName = formData.get('firstName');
     const lastName = formData.get('lastName');
     const email = formData.get('email');
 
-    // Simple validation
     if (!firstName || !lastName || !email) {
         alert('Please fill in all required fields.');
         return;
     }
 
-    // Insert into Supabase
     const { data, error } = await supabaseClient
         .from('registrations')
         .insert([
@@ -1483,17 +1474,14 @@ document.getElementById('registrationForm').addEventListener('submit', async fun
     }
 });
 
-        // Interactive map function
         function openMaps() {
             const address = "1000 Innovation Boulevard, Tech District, San Francisco, CA 94105";
             const encodedAddress = encodeURIComponent(address);
             const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
             
-            // Open in new tab
             window.open(googleMapsUrl, '_blank');
         }
 
-        // Add animation on scroll (Intersection Observer)
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
@@ -1508,7 +1496,6 @@ document.getElementById('registrationForm').addEventListener('submit', async fun
             });
         }, observerOptions);
 
-        // Observe elements for animation
         document.querySelectorAll('.speaker-card, .schedule-item, .venue-detail').forEach(el => {
             el.style.opacity = '0';
             el.style.transform = 'translateY(20px)';
@@ -1516,14 +1503,13 @@ document.getElementById('registrationForm').addEventListener('submit', async fun
             observer.observe(el);
         });
 
-        // Add loading animation to registration button
         const registerBtn = document.querySelector('.register-btn');
         const heroCtaBtn = document.querySelector('.hero-cta');
 
         [registerBtn, heroCtaBtn].forEach(btn => {
             if (btn) {
                 btn.addEventListener('click', function(e) {
-                    if (this.classList.contains('hero-cta')) return; // Skip for hero CTA
+                    if (this.classList.contains('hero-cta')) return;
                     
                     const originalText = this.textContent;
                     this.textContent = 'Processing...';
@@ -1537,7 +1523,6 @@ document.getElementById('registrationForm').addEventListener('submit', async fun
             }
         });
 
-        // Add hover effects to feature cards
         document.querySelectorAll('.speaker-card, .event-details .detail-item').forEach(card => {
             card.addEventListener('mouseenter', function() {
                 this.style.transform = 'translateY(-5px) scale(1.02)';
